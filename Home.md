@@ -1,3 +1,3 @@
 Welcome to the snipe wiki 333!
 
-Test [[server/Configuration]]
+Test [[Server Configuration|server/Configuration]]
