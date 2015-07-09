@@ -4,7 +4,7 @@
 
 Parts of game logic that require server to server communication or have to use synchronized data can be put into cache server modules. The code in this modules is running in cache server threads and can be called from slave servers with a standard API. The core provides some modules but their functionality will be described in the sections for proper game modules.
 
-Two additional APIs are not described on this page: module subscriptions and editor hooks. They are described in detail on [[Subscriptions|SubscriptionsServer]] and [[Editor Notifications|NotificationsEditor]] pages. 
+Two additional APIs are not described on this page: module subscriptions and editor notifications. They are described in detail on [[Subscriptions|SubscriptionsServer]] and [[Editor Notifications|NotificationsEditor]] pages. 
 
 ## Creating a module
 
@@ -59,7 +59,7 @@ If your module requires the loading of some external data like database tables, 
 
 ## Additional initialization with `initPost()`
 
-`loadTables()` method is called in the constructor for `ModuleCache`. If you want to have a module that does some initialization that depends on the data loaded in another module, you cannot do this in `loadTables()` because the other module may not be loaded at that point. For that you can use the `initPost()` hook.
+`loadTables()` method is called in the constructor for `ModuleCache` class. If you want to have a module that does some initialization that depends on the data loaded in another module, you cannot do this in `loadTables()` because the other module may not be loaded at that point. For that you can use the `initPost()` hook.
 
 ```
   public override function initPost()
