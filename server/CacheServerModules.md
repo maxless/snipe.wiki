@@ -157,3 +157,23 @@ Now that the link is set up, you can call public methods like this:
 ```
 You can note that `CacheServer` class has a couple of links to core modules that provide API.
 
+## Thread safety
+
+Since all cache server modules code can be ran concurrently by different slave server threads, you need to account for that in cases with shared module data and the like. To do that, the `ModuleCache` class provides two methods: `_acquire()` and `_release()`. These methods acquire and release module-wide mutex. If the method handler generates an exception, the lock will be released automatically.
+
+Example usage:
+```
+  public override function call(client: TestSlaveClient, type: String, params: Params): Dynamic
+    {
+      _acquire();
+      var responce = null;
+      if (type == "test.call1")
+        responce = call1(client, params);
+      else if (type == "test.call2")
+        responce = call2(client, params);
+
+      _release();
+      return responce;
+    }
+```
+
