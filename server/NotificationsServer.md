@@ -26,7 +26,7 @@ Cache server code ("test" module):
 
 ## Cache server -> slave server notification
 
-To send notification from cache server to one of the slave servers, use the `SlaveClient.notify()` call. While the message will be sent immediately, the handling of it on the slave server end will be different from the usual `SlaveClient.responce()` call. The notification will be passed to a special notification handler that can call a module method directly.
+To send notification from cache server to one of the slave servers, use the `SlaveClient.notify()` call. While the message will be sent immediately, its actual handling on the slave server end will be different from the usual `SlaveClient.responce()` call. The notification will be passed to a special notification handler that can call a module method directly.
 
 Usage example (cache server):
 ```
@@ -45,7 +45,7 @@ Slave server "test" module contents:
     }
 ```
 
-Notification handler is described below in [[Notification handling|NotificationsServer#server-notifications_slave-server-notification-handling]] section.
+Notification handler is described below in [[Notification handling|NotificationsServer#server-notifications_game-server-notification-handling]] section.
 
 ## Cache server -> all slave servers of given type
 
@@ -59,20 +59,20 @@ Usage example:
     });
 ```
 
-Notification handler is described below in [[Notification handling|NotificationsServer#server-notifications_slave-server-notification-handling]] section.
+Notification handler is described below in [[Notification handling|NotificationsServer#server-notifications_game-server-notification-handling]] section.
 
 ## Slave server -> game server with specific client
 
 In most multiplayer games you will need to implement some interaction between two clients. There is a big chance they will be logged in on different game servers. Real-time interaction is usually handled through additional service servers that both clients need to log in to. But something like, for example, sending money to another user or sending a challenge for a duel requires a different mechanism. You can implement interaction of that type using `Server.notify()` method. The first argument it accepts is client ID and the second is message type and parameters. The client ID will be used to route the notification to appropriate game server. 
 
-Note that if the client is offline, the notification will be sent to first game server in list.
+Note that if the receiving client is offline (this is determined on the cache server), the notification will be sent to first game server in list.
 
-The additional notification parameters are especially useful in the given examples and will be described in [[Notification handling|NotificationsServer#server-notifications_slave-server-notification-handling]] section.
+The additional notification parameters are especially useful in the given examples and will be described in [[Notification handling|NotificationsServer#server-notifications_game-server-notification-handling]] section.
 
 
 ## Game server notification handling
 
-When you send notifications that end up on a game server you can pass some additional parameters that will trigger useful core logic. This section explains it and shows the examples.
+When you send notifications that end up on a game server you can pass some additional parameters that will trigger useful core logic. This section explains them and shows the examples.
 
 One thing you can do is set the client ID that will be used to find the client instance and pass it to notification handler.
 
@@ -90,11 +90,11 @@ Notification handler (game server 2):
 ```
   function testEvent(client: Client, msg: { value: Int })
     {
-      // client is fully initialized and ready to be used
+      // client instance is fully initialized and ready to be used
     }
 ```
 
-The other thing you can do is use request validation API. What it gives you is the ability to separate checks from notification handling and automatically send success or failure notification back to the calling server.
+The other thing you can do is use request validation API. It gives you the ability to separate checks from notification handling and automatically send success or failure notification back to the calling server.
 
 The validation behavior for request from server 1 to server 2:
 * Run validation method on server 2
@@ -102,11 +102,13 @@ The validation behavior for request from server 1 to server 2:
 * If the validation succeeds, run the notification handler on server 2
 * Run success handler on server 1
 
+This logic will work properly in case when the second client is currently online on the same game server (if the call was made from a game server). No calls to cache server will be made and the execution will be faster.
+
 The type that contains the validation parameters is called `NotifyValidateParams`. Note that both the success and failure handlers can be null. In that case validation results will not go anywhere.
 
-There are two more things to note here. The failure handler will receive a single object as parameter that contains both the properties of a notification object and the properties of an object returned by the validation method merged. The success handler object argument on other hand will contain the properties of a notification call and the properties of an object returned by the notification handler.
+There are two more things to note here. The failure handler will receive a single object as an argument that contains both the properties of a notification object and the properties of an object returned by the validation method merged. The success handler object argument on other hand will contain the properties of a notification object and the properties of an object returned by the notification handler.
 
-Another thing that is important to keep in mind is that when you implement logic like that, you should always consider that some time will pass between the initial notification call on one server and the notification handling on another. During this time the first client can make more requests that will use the same resource. Using giving money from one user to another as an example, you have to remove the amount given before you make the actual notification call and give it back in case of failure. If you remove the money in success handler, your game server will be afflicted by DDOS type attacks - the malicious client will send multiple requests fast that will give the money to a second user out of nowhere. On the other hand, quest triggers should be called in success handler since there is no way to roll back user quests state.
+Another thing that is important to keep in mind is that when you implement logic like that, you should always consider that some time will pass between the initial notification call on one server and notification handling on another. During this time the first client can make more requests that will use the same resource. Using giving money from one user to another as an example, you have to remove the amount given before you make the actual notification call and give it back in case of failure. If you remove the money in success handler, your game server will be prone to DDOS type attacks - the malicious client will send multiple requests fast that will give the money to a second user out of nowhere. On the other hand, quest triggers should be called in success handler since there is no way to roll back user quests state.
 
 Usage example (full implementation of giving money from one user to another):
 ```
@@ -147,7 +149,7 @@ Usage example (full implementation of giving money from one user to another):
     }
 
 
-  // give money to another user (2)
+  // give money to another user (validation)
   function giveMoneyValidate(c2: Client, msg: 
     { from: Int, fromNetworkID: String, amount: Int }): Dynamic
     {
@@ -193,7 +195,7 @@ Usage example (full implementation of giving money from one user to another):
 
 ## Slave server -> client 
 
-If you need to send a notification from a slave server to a client but do not want to make a full responce out of it, there is a mechanism available for that in `ClientInfo.notify()` method. When calling it with message parameters object as an argument, the message will be added into a queue. The next time this server sends a responce to a client request, the list of notifications in the queue will be added to it in `serverNotify` parameter. If the server does not send any responces to the client for 3 seconds, it will make a responce with `server.notify` type automatically.
+If you need to send a notification from a slave server to a client but do not want to make a full responce out of it, there is a mechanism available for that in `ClientInfo.notify()` method. When calling it with message parameters object as an argument, the message will be added to a queue. The next time this server sends a responce to a client request, the notifications in the queue will be added to it in `serverNotify` parameter. If the server does not send any responces to the client for 3 seconds, it will make a responce with `server.notify` type automatically.
 
 ## Slave server -> client on a different game server
 
