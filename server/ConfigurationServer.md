@@ -1,5 +1,7 @@
 # Server Configuration
 
+## Overview
+
 This page describes server configuration variables that are loaded from configuration files. All of the slave server types have their own configuration files (named "hserver.\<type\>.cfg"). There is a separate configuration file for cache server ("cacheserver.cfg") and there is another one for uniserver mode ("uniserver.cfg"). 
 
 ## Slave server configuration file
