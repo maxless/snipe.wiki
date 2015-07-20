@@ -8,6 +8,8 @@ The editor is intended to be ran on HTTPS connection. By default, editor users a
 
 [[Modules|ModulesEditor]] page describes editor modules functionality and extensions.
 
+[[PageBlocks|PageBlocksEditor]] article describes the webpage blocks functionality.
+
 [[Core|CoreEditor]] page describes core editor API functionality. User authentication is also described on this page.
 
 [[Main page|MainPageEditor]] article describes the main web page of the editor, its structure and API.
