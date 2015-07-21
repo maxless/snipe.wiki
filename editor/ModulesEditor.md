@@ -54,10 +54,10 @@ class ServerTest extends EditServer
 
 ## Module exports
 
-All requests by the client are handled by module exports. The module export type is defined in `_ModuleExport`. All of its field are optional and some are grouped.
+All requests by the client are handled by module exports. The module export type is defined in `_ModuleExport`. All of its fields are optional and some are grouped.
 The exports defined in "exports" module property should have "action" field defined. This will be used as an ID to route the client request to.
 
-The HTTP request variable "a" holds the action name. For example, to use the export with an action "test.test", you will need to call the editor URL like this: "https://your_editor.com/index.n?a=test.test". 
+The HTTP request variable "a" holds the action name. For example, to use the export with an action "test.test", you will need to call the editor URL like this: "https://your-editor.com/index.n?a=test.test". 
 
 There are four main types of exports: webpage, SQL query, file upload and direct method call. Some export parameters are common for all types, some are specific for a single type.
 
