@@ -1,4 +1,4 @@
-# Editor notifications
+# Editor Notifications
 
 ## Overview
 
