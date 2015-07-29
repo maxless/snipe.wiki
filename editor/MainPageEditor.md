@@ -23,6 +23,21 @@ Example usage (should be called in a module constructor):
     }
 ```
 
+## Replacing links in blocks
+
+Replacing links in blocks is done with `MainEditCore.replace()` method call.
+
+Example usage (should be called in a module constructor):
+```
+  public function new(s: ServerTest)
+    {
+      // ...
+
+      server.coreMainModule.replace(MAIN_TOP,
+        { a: "core/calendar.list", text: "Calendar" });
+    }
+```
+
 ## Adding HTML code to blocks
 
 Adding HTML code to blocks is done with `MainEditCore.addHTML()` method call.
