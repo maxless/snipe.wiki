@@ -8,7 +8,7 @@ There are two modes of operation for Snipe server. The normal mode of operation 
 
 Compiling the server application in the uniserver mode produces a single Neko file. In this mode cache server and slave servers are all running in the same application as separate threads. All communication between servers is through the thread messaging of links to anonymous objects. Since no serialization needs to happen and it's done thread to thread, the communication is very fast. It's also more convenient to start and stop the uniserver application. The drawback, of course, is that the server application is limited by the resources of a single physical machine.
 
-Note that you will not need to add any additional code to switch between modes of operation. You can find the examples in the following sections in `core/examples/testproject/` folder.
+Note that you will not need to add any additional code to switch between modes of operation. You can find the examples in the following sections in `core/examples/testProject/` folder.
 
 ## Normal mode
 

@@ -7,7 +7,7 @@ Example of localized string:
 p(_("File unpacked successfully."));
 ```
 
-The "editUpdateStrings" tool is located in "core/tools/" and accepts two command-line arguments: project ID and starting directory. It searches that directory recursively for all ".hx" files and works through them. Project ID will be used to give unique ID to all found strings. If project ID is "core", then the script will use database table for core editor strings.
+The "editUpdateStrings" tool is located in "tools/editUpdateStrings/" and accepts two command-line arguments: project ID and starting directory. It searches that directory recursively for all ".hx" files and works through them. Project ID will be used to give unique ID to all found strings. If project ID is "core", then the script will use database table for core editor strings.
 
 If you want to localize core editor strings into an unsupported language, you can do it. The core editor strings will be in the localization strings file that you download through the editor.
 

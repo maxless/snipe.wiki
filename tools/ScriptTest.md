@@ -1,10 +1,12 @@
-# Script-Based Testing
+# Script-based Testing
 
 ## Overview
 
 This article describes the tool for script-based project testing. It is located in "tools/scriptTest/" directory. The tool accepts files written in a custom scripting language that allows sending and receiving messages to cache/slave servers imitating game client. The responces can be checked for validity. It also supports making SQL queries to database.
 
 The script-based testing is very useful during the development, especially when the client-side functionality is not yet ready. It can also be used to periodically check the whole project functionality for any bugs that might have crept up with code changes.
+
+The "tools/scriptTest/include/" directory contains some useful scripts ready to be included in your project scripts. The "login.txt" and "login2.txt" scripts both register a new user and login into the game server. The difference is that they do it on different connections so you can have both users connected at the same time and possibly do some multiplayer game logic.
 
 The configuration file for scriptTest is called "test.cfg" and contains the following variables:
 

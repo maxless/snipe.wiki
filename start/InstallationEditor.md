@@ -6,7 +6,7 @@ This article assumes that you have already compiled and have a running Snipe ser
 
 ## Compiling the editor
 
-We will use the test project editor as an example of an actual project editor. The editor for the test project is located in "core/examples/testproject/edit/". The source code consists of a single file since it only uses the core components.
+We will use the test project editor as an example of an actual project editor. The editor for the test project is located in "examples/testProject/edit/". The source code consists of a single file since it only uses the core components.
 
 ```
 haxe index.hxml
@@ -15,7 +15,7 @@ Running this command will compile the project editor and produce the "index.n" f
 
 ## Running the editor
 
-The "index.n" file needs to go into the directory accessible by webserver. You will also need the configuration file in "cfg/hweb.cfg" (don't forget to configure the webserver to disallow access to it from outside!) and all directories located in "core/snipe/edit/" except "templates". If your editor runs but instead of the usual Snipe editor design you see black text on gray background, it means that the webserver cannot find the images and Javascript files.
+The "index.n" file needs to go into the directory accessible by webserver. You will also need the configuration file in "cfg/hweb.cfg" (don't forget to configure the webserver to disallow access to it from outside!) and all directories located in "snipe/edit/" except "templates". If your editor runs but instead of the usual Snipe editor design you see black text on gray background, it means that the webserver cannot find the images and Javascript files.
 
 There is a second option if you do not want to set up Apache webserver. Neko comes with a webserver included and the editor can run through that. This option can be useful during the development but won't do in production. You can run the webserver with this command:
 ```

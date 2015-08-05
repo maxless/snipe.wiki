@@ -1,4 +1,4 @@
-# Module subscriptions
+# Module Subscriptions
 
 ## Overview
 
