@@ -1,4 +1,4 @@
-# Server notifications
+# Server Notifications
 
 ## Overview
 

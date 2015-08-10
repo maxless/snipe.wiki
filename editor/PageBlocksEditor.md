@@ -1,4 +1,4 @@
-# Page blocks
+# Page Blocks
 
 ## Overview
 

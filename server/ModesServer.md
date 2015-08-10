@@ -1,4 +1,4 @@
-# Server modes of operation
+# Server Modes of Operation
 
 ## Overview
 

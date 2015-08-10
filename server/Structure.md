@@ -1,4 +1,4 @@
-# Server structure
+# Server Structure
 
 **TODO: 2 diagrams (normal, uniserver)**
 

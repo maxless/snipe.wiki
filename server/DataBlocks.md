@@ -1,4 +1,4 @@
-# Data blocks
+# Data Blocks
 
 ## Overview
 

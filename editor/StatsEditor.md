@@ -1,4 +1,4 @@
-# External statistics collection
+# External Statistics Collection
 
 ## Overview
 

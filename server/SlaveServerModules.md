@@ -1,4 +1,4 @@
-# Slave server modules
+# Slave Server Modules
 
 ## Overview
 

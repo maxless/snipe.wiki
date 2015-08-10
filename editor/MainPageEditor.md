@@ -1,4 +1,4 @@
-# Main page
+# Main Page
 
 ## Overview
 
