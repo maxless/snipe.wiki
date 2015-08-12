@@ -27,6 +27,12 @@ Server
   * [[Stopping the Server|StoppingServer]] - Shows how to properly stop the server. 
   * [[Logging|Logging]] - Describes the logging mechanisms. 
 
+Library
+
+  * [[Asynchronous Worker|AsyncWorker]] - Cache server asynchronous worker thread.
+  * [[Autosave Manager|Autosave]] - Cache server data autosaving.
+  * [[Demons|Demons]] - Various demons for running tasks on cache or slave servers. 
+
 Tools
 
   * [[Performance and Stress Testing|PerfTest]] - Describes the Snipe server performance testing tool.
