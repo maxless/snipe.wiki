@@ -34,6 +34,7 @@ Library
   * [[Demons|Demons]] - Various demons for running tasks on cache or slave servers. 
   * [[FODS Parser|FODSParser]] - .FODS OpenOffice format parser.
   * [[Logger|Logger]] - Logging facility.
+  * [[Real-time Stats|RealtimeStats]] - Real-time statistics.
 
 Tools
 
