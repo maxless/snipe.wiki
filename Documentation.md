@@ -35,6 +35,9 @@ Library
   * [[FODS Parser|FODSParser]] - .FODS OpenOffice format parser.
   * [[Logger|Logger]] - Logging facility.
   * [[Real-time Stats|RealtimeStats]] - Real-time statistics.
+  * [[Server List|ServerListLibrary]] - Automatic server list.
+  * [[Temp Directory|TempLibrary]] - API to work with the temp directory.
+  * [[Thread Names|Threadname]] - Library for naming threads.
 
 Tools
 
