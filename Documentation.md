@@ -38,6 +38,7 @@ Library
   * [[Server List|ServerListLibrary]] - Automatic server list.
   * [[Temp Directory|TempLibrary]] - API to work with the temp directory.
   * [[Thread Names|Threadname]] - Library for naming threads.
+  * [[Worker|WorkerLibrary]] - Slave server asynchronous worker.
 
 Tools
 
