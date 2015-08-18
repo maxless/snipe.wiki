@@ -45,6 +45,9 @@ Tools
   * [[Performance and Stress Testing|PerfTest]] - Describes the Snipe server performance testing tool.
   * [[Script-based Testing|ScriptTest]] - Describes the tool used for script-based server functionality testing and the used script language.
 
+Modules
+  * [[Calendar Events|CalendarEventsModule]] - Describes the calendar events module.
+
 Editor
 
   * [[Configuration|ConfigurationEditor]] - Describes the editor configuration variables. 
