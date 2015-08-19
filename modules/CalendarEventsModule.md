@@ -34,7 +34,7 @@ server.coreCalendarModule.registerEvent({
   params: [ 'price' ],
   });
 ```
-Let's suppose you are limiting the number of free battles per day for player. And if the player wants to have some more, he will have to pay for it. But to promote the additional battles feature you're having the price discounted for a period of time. This example sets the event type up. After the line is added in one of your editor modules the calendar events list page (available in the top menu of the editor) will show the "add paid battle price" link on top of the event list. Clicking it will allow to set the date/time and the new price.
+Let's suppose you are limiting the number of free battles per day for player. And if the player wants to have some more, he will have to pay for it. But to promote the additional battles feature you're having the price discounted for a period of time. This example sets the event type up. After you add the code to one of your editor modules the calendar events list page (the link to it is located in the top menu of the editor) will show the "add paid battle price" link on top of the event list. Clicking it will open the create event page where you can set the date/time and the new price.
 
 That will be enough for the editor, the server code will come in the next section.
 
@@ -59,7 +59,7 @@ Continuing with the example from the previous section, let's take a look at the 
       var listEvents = server.coreCalendarModule.getEvents("battle.price"); 
       for (ev in listEvents)
         if (server.coreCalendarModule.isActive(ev, c.user.networktype, c.lang))
-          price = ev.params.price);
+          price = ev.params.price;
 
       if (c.money < price)
         return { errorCode: "notEnoughMoney" };

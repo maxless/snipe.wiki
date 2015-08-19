@@ -46,7 +46,11 @@ Tools
   * [[Script-based Testing|ScriptTest]] - Describes the tool used for script-based server functionality testing and the used script language.
 
 Modules
+
   * [[Calendar Events|CalendarEventsModule]] - Describes the calendar events module.
+  * [[Game Variables|GameVariablesModule]] - Describes the game variables module.
+  * [[Items and Bundles|ItemsBundlesModule]] - Describes the ingame items and item bundles modules.
+  * [[Localization Support|LocalizationModule]] - Describes the localization support.
 
 Editor
 
