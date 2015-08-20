@@ -51,6 +51,7 @@ Modules
   * [[Game Variables|GameVariablesModule]] - Describes the game variables module.
   * [[Items and Bundles|ItemsBundlesModule]] - Describes the ingame items and item bundles modules.
   * [[Localization Support|LocalizationModule]] - Describes the localization support.
+  * [[Quests|QuestsModule]] - Describes the game quests and quest chains.
 
 Editor
 
