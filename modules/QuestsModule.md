@@ -172,11 +172,143 @@ Usage example:
     }
 ```
 
-### Checks
+Note that there is nothing preventing malicious client to send that message more times than intended so client variables usage should be very limited.
 
-checkHook
+### Completion checks
+
+The completion checks group contains various conditions that need to met before the quest can be completed. Each time the server executes a trigger, the quests that accepted it successfully will be checked for completion automatically. The core contains multiple defined condition types that can be put into a quest. You can define more using editor API and server hook.
+
+ * User attributes and variables condition types check for specific values of these. Note that modifying the current values by the server code will note make an automatic quest trigger. This type is suited for using in cases when the client needs to make a request to complete the quest that will execute all checks.
+ * Quest variable (relative) will calculate the difference between the quest variable value saved when the the quest was received and the current value. This difference will then be checked against the condition.
+ * Counter value checks for the value of the quest counter.
+ * Conditional counter value checks for the value of conditional quest counter.
+ * Client variable checks for the value of client variable.
+
+#### Implementing project-specific completion checks 
+
+The first part of implementing additional completion checks consists of using the same editor API as in other cases - the method `registerParam()` of the class `snipe.edit.modules.QuestsEditCore`. Let's take a look at the example:
+```
+server.coreQuestsModule.registerParam({
+  group: 'checks',
+  type: 'joinClan',
+  name: 'join a clan',
+  note: '',
+  printRow: function(row: { level: Int }) {
+    p("Join a clan of level " + row.level);
+    },
+  addInputs: [
+    { title: "Level", name: "level" },
+    ],
+  editInputs: function(p: Dynamic) {
+    return [
+      { title: "Level", name: "level", value: p.level },
+      ];
+    },
+  params: function(vars: Vars, p: Dynamic) {
+    p.level = vars.getInt('level');
+    }
+  });
+```
+This will check if the user has joined any clan of given level.
+
+We will need to add the trigger somewhere where the server handles user joining the clan:
+```
+c.user.quests.trigger('clanJoined', { amount: clan.level });
+```
+
+And we will need both the trigger and check hooks:
+```
+class UserQuestsTest extends UserQuestsCore
+{
+  public function new(srv: ServerClass, u: UserClass, b: Block)
+    {
+      super(srv, u, b);
+    }
+
+  override function triggerHook(uq: UserQuestCore, type: String,
+      params: _QuestTriggerParams): Bool
+    {
+      if (type == 'clanJoined')
+        {
+          var ok = false;
+          for (ch in uq.quest.checks)
+            if (ch.type == 'joinClan' && ch.level == params.amount)
+              {
+                ok = true;
+                break;
+              }
+
+          if (!ok)
+            return false;
+
+          uq.setVar("$clanJoined", 1);
+          return true;
+        }
+
+      return false;
+    }
+
+  override function checkHook(uq: UserQuestCore, r: Dynamic): Bool 
+    {
+      if (r.type == 'joinClan')
+        {
+          var val = uq.getInt("$clanJoined");
+          if (val < 1)
+            return false;
+
+          return true;
+        }
+
+      return false; 
+    }
+```
+The trigger hook sets the special quest variable to 1. The completion check hook checks for the value of this variable and returns true, if it equals 1.
 
 ### Results
+
+The quest results are rewards given to the player on completion and other actions performed on his or her record. The core defines the following result types:
+ * "Give item" - puts an item into user inventory.
+ * "Increase user attribute/variable" - increases user attribute or variable.
+ * "Give quest" - makes the user receive a new quest.
+ * "Make quest available" - sets the current quest of the chain containing this quest to it. When the server calls `UserChainsCore.receiveNext()` on this chain after this, it will try to receive this quest. This and the previous result types are used to move the user progress along the quest chain.
+ * "Give badge" - gives badge X with level Y to user.
+ * "Give effect" - puts given effect on user.
+
+#### Implementing project-specific completion checks 
+
+If you want to implement an additional result type, this process will be close to the implementation of other types in quest parameter groups. First you will have to use the method `registerParam()` of the class `snipe.edit.modules.QuestsEditCore`. Let's take a look at the example:
+```
+server.coreQuestsModule.registerParam({
+  group: 'results',
+  type: 'premiumTime',
+  name: 'premium time',
+  printRow: function(row: { amount: Int }) {
+    p("Add premium time: " + row.amount + " days");
+    },
+  addInputs: [
+    { title: "Amount", name: "amount" },
+    ],
+  editInputs: function(p: Dynamic) {
+    return [
+      { title: "Amount", name: "amount", value: p.amount },
+      ];
+    },
+  params: function(vars: Vars, p: Dynamic) {
+    p.amount = vars.getInt('amount');
+    },
+  });
+
+```
+
+```
+override function resultHook(r: Dynamic)
+  {
+    if (r.type == "premiumTime")
+      {
+        server.premiumModule.addTime(untyped user.client, r.amount);
+      }
+  }
+```
 
 resultHook
 
