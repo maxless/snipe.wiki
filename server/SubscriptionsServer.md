@@ -24,7 +24,7 @@ This article contains a shortened list of the available module subscriptions. Th
 
 ## Cache server subscriptions
 
-`ModuleCache` class provides four event hooks.
+`snipe.cache.ModuleCache` class provides four event hooks.
 
 * `user.registerModify` allows modifying new user parameters on user registration.
 * `user.registerPost` is called after the user registration and can be used to do some work on cache server.
@@ -33,7 +33,7 @@ This article contains a shortened list of the available module subscriptions. Th
 
 ## Slave server subscriptions
 
-`Module` class provides five hooks.
+`snipe.slave.Module` class provides five hooks.
 
 * `user.registerPre` can be used to disallow user registration in specific cases.
 * `user.register` is called after all user registration checks before the actual user registration logic.

@@ -52,6 +52,8 @@ Modules
   * [[Items and Bundles|ItemsBundlesModule]] - Describes the ingame items and item bundles modules.
   * [[Localization Support|LocalizationModule]] - Describes the localization support.
   * [[Quests|QuestsModule]] - Describes the game quests and quest chains.
+  * [[Shop|ShopModule]] - Describes the ingame shop support.
+  * [[Users|UsersModule]] - Describes the users-related functions and classes.
 
 Editor
 
