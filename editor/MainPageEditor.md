@@ -4,7 +4,7 @@
 
 The main page of the editor has all of the links to core and project editor functionality plus some real-time server information. Using the API you can add links or raw HTML code to various blocks. You can also set the block titles.
 
-TODO: DIAGRAM!
+![Main page](img/editor_main_page.png)
 
 There are nine blocks in the main page: top, center blocks 1-4, middle blocks 1-3 and bottom. Each of these has a unique identifier.
 

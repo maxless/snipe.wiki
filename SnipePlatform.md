@@ -8,7 +8,7 @@ The web editor is ran on a webserver. It can make database and cache server requ
 
 There are two modes that the server can be compiled and ran in. In normal mode, each of the slave and cache servers is a separate application that can be ran on different physical machines and communicate through TCP/IP connections. In uniserver mode all servers are glued together into a single application to run more efficiently on a single machine. In that case all cross-server communication is done through thread messaging which is significantly faster. And you don't have to change any project code to do that.
 
-**TODO: 2 diagrams (normal, uniserver)**
+![Modes of operation](img/modes_of_operation.png)
 
 The platform provides various core modules which are the meat of it. There are the following modules available:
 

@@ -2,7 +2,7 @@
 
 ## Overview
 
-**TODO: 2 diagrams (normal, uniserver)**
+![Modes of operation](img/modes_of_operation.png)
 
 There are two modes of operation for Snipe server. The normal mode of operation is when each slave server (that consists of a metaserver with multiple main threads) and cache server are ran as separate applications. You will need to compile separate Neko files for all of these. You can run these applications on different physical machines thus increasing the amount of resources available to the game. All of the server to server communication is done through TCP/IP connections and will be slower than thread messaging since each message needs to be serialized/deserialized and possibly compressed/decompressed. 
 

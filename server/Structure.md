@@ -1,7 +1,5 @@
 # Server Structure
 
-**TODO: 2 diagrams (normal, uniserver)**
-
 ![Server structure](img/server_structure.png)
 
 Internally, the server consists of two separate parts - cache server and one or more slave servers. This separation is done through the use of the following five classes: `Server`, `ServerGame`, `MetaServer`, `CacheServer` and `UniServer`.
