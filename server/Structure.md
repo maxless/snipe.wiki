@@ -2,6 +2,8 @@
 
 **TODO: 2 diagrams (normal, uniserver)**
 
+![Server structure](img/server_structure.png)
+
 Internally, the server consists of two separate parts - cache server and one or more slave servers. This separation is done through the use of the following five classes: `Server`, `ServerGame`, `MetaServer`, `CacheServer` and `UniServer`.
 
 `Server` class is the basic slave server execution thread. The majority of code that handles game logic will be executed in slave server modules running in this thread. Each slave server has a separate open connection to the cache server.
