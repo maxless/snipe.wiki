@@ -4,7 +4,7 @@ This article describes what the Snipe server documentation has to offer:
 
 Overview
 
- * [[Documentation|Documentation]] - This article.
+ * [[Documentation|Home]] - This article.
  * [[Snipe Platform|SnipePlatform]] - Platform description.
 
 Getting started
