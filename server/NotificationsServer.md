@@ -45,7 +45,7 @@ Slave server "test" module contents:
     }
 ```
 
-Notification handler is described below in [[Notification handling|NotificationsServer#server-notifications_game-server-notification-handling]] section.
+Notification handler is described below in [[Notification handling|NotificationsServer#game-server-notification-handling]] section.
 
 ## Cache server -> all slave servers of given type
 
@@ -59,7 +59,7 @@ Usage example:
     });
 ```
 
-Notification handler is described below in [[Notification handling|NotificationsServer#server-notifications_game-server-notification-handling]] section.
+Notification handler is described below in [[Notification handling|NotificationsServer#game-server-notification-handling]] section.
 
 ## Slave server -> game server with specific client
 
@@ -67,7 +67,7 @@ In most multiplayer games you will need to implement some interaction between tw
 
 Note that if the receiving client is offline (this is determined on the cache server), the notification will be sent to first game server in list.
 
-The additional notification parameters are especially useful in the given examples and will be described in [[Notification handling|NotificationsServer#server-notifications_game-server-notification-handling]] section.
+The additional notification parameters are especially useful in the given examples and will be described in [[Notification handling|NotificationsServer#game-server-notification-handling]] section.
 
 
 ## Game server notification handling
