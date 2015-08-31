@@ -2,7 +2,7 @@
 
 ## Overview
 
-This article describes the basics of user registration and login into game server. After connecting to the game server port, the client is marked as not logged in and can either send a request to register new user or login as returning user (it can also send one of the requests that do not require client login but that is beyond the scope of this article). These messages are done through the standard Snipe server messaging protocol and API. If you want to extend the registration and login functionality, there are event hooks available for that. They are described in [[Registration and Login Module|RegistrationAndLoginModule]] article.
+This article describes the basics of user registration and login into game server. After connecting to the game server port, the client is marked as not logged in and can either send a request to register new user or login as returning user (it can also send one of the requests that do not require client login but that is beyond the scope of this article). These messages are done through the standard Snipe server messaging protocol and API. If you want to extend the registration and login functionality, there are event hooks available for that. They are described in [[Users Module|UsersModule]] article.
 
 ## User Registration
 

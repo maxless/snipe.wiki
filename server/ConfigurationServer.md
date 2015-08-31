@@ -10,7 +10,7 @@ The Snipe server uses separate configuration file for each defined type of slave
 
 Note that the default values are set for development purposes. The production server will need to use at least the recommended value to handle the load but the values will change depending on the amount of available resources.
 
-Configuration variable | Default value | Recommended Value | Description
+Configuration variable | Default value | Rcmd Value | Description
 ---|---|---|---
 cache.update | 5 | 60 | Delay in seconds until the data blocks are updated with changes on cache server.
 cacheserver.host | 127.0.0.1 | - | Cache server host IP address.
