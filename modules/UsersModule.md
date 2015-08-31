@@ -26,6 +26,14 @@ Slave server subscriptions (provided by the `snipe.slave.Module` class):
 
 Server subscriptions are described in detail in [[Module Subscriptions|SubscriptionsServer]] article.
 
+### Kongregate login
+
+The core includes support for users logging in to Kongregate network. If the client wants to login into Kongregate network, it will need to send "kongregate_game_auth_token" string parameter with the "user.login" login message. The game server configuration file will need to have "sns.KGapiKey" variable set to the API key for your project. The core will use server-side JSON API to login the client into Kongregate using the authentication token and Kongregate user ID.
+
+<!---
+This implementation may be used as an example case of delayed user login (look in `snipe.slave.modules.UserModuleCore`). In this case the `loginPre()` hook returns false (actually the `loginPreInternal()` but that's not important), stopping the login process. It also sends an HTTP request that waits for responce and if it is successful runs success handler. The success handler (look into `KGloginFinishWrapper()` method) calls the core login method (undocumented `snipe.slave.modules.UserModuleCore.login()`), then the `Server.loginSuccess()` method notifying the server that this client is now logged in. 
+-->
+
 ## Attributes
 
 User attributes are a generic container of key-value pairs that are stored in the user block. You can edit attributes of any user on user edit page of the editor (search for the user SNS ID or name using the form on top of the editor and click "edit" link in the search results). To edit the user attributes you will need to define user attribute types first. The "User Attribute Types" link is located in the bottom menu on the main page. You don't have to define any user attribute types to use them on the server. For example, you can certainly leave out the internal user attributes that are not intended to be sent out to client.
