@@ -33,10 +33,7 @@ server.receiveThreads | 1 | 3 | Number of network threads per metaserver.
 server.serializeThreads | 1 | 6 | Amount of threads used to serialize and compress messages to clients. That amount is per metaserver.
 server.urlThreads | 1 | 16 | Amount of `URLRequester` threads. Each main server thread has a separate instance of URL requester. This limits the amount of simultaneosly handled HTTP requests to **server.urlThreads** * **meta.servers**.
 server.writeLog | 1 | 1 | Enables writing log to log files.
-
-<!---
 sns.KGapiKey | | | Kongregate API key. Needed only if you intend to login to Kongregate SNS.
--->
 
 ## Cache server configuration file
 
