@@ -137,7 +137,7 @@ You cannot define any new quest variable types directly but that is not needed. 
 
 These variables have initial value taken from the appropriate user attribute or user variable. There are no automatic triggers on user attribute or variable changes, and for that reason their usage is undesirable unless you will track the quest completion on the client and will have a separate client request to complete the quest. The quest completion can have a check for difference between the initial and current value of this variable.
 
-#### Counter
+#### Counters
 
 Quest counter variables are integer counters that have a starting value of zero and can be increased through the triggers. Each counter has a type that has to be defined earlier on a separate "Quest counter types" page. The quest trigger handler (`snipe.slave.data.UserQuestsCore.trigger()`) has to be given the string ID of the quest counter type. It will increase or set the counter value and then check for quest completion.
 
@@ -147,7 +147,7 @@ c.user.quests.trigger("counter", { name: "user.battles" });
 ```
 Each time the player will finish a battle, the trigger will run increasing the counter value. When the counter will equal three, the quest will complete.
 
-#### Conditional counter
+#### Conditional counters
 
 The conditional counter behaves like a usual counter except it has a condition attached to it. The counter will only be increased if the given value fulfills the condition. Like the counter types, the condition types have to be created beforehand on a "Quest condition types" page. Conditional counters also have to be registered in the editor to properly edit them and display their values as strings if needed. The registration is done with the `snipe.edit.modules.QuestsEditCore.registerCondCounter()` method.
 
@@ -181,7 +181,7 @@ c.user.quests.trigger("condCounter",
   { name: "slots.prize", val: prizeID });
 ```
 
-#### Client variable
+#### Client variables
 
 The client variables do not differ that much in behavior from counters, except they can be modified directly by the client. They're intended to be used in tutorials and such. Technically you can use counters in the exact same fashion providing the client with a handler to change a value for specific variable types but that variant is more prone to errors. You don't have to define a client variable beforehand, just input the string ID of it in the form.
 
@@ -305,7 +305,7 @@ The quest results are rewards given to the player on completion and other action
  * "Give badge" - gives badge X with level Y to user.
  * "Give effect" - puts given effect on user.
 
-#### Implementing project-specific completion checks 
+#### Implementing project-specific results 
 
 If you want to implement an additional result type, this process will be close to the implementation of other types in quest parameter groups. First you will have to use the method `registerParam()` of the class `snipe.edit.modules.QuestsEditCore`. Let's take a look at the example:
 ```
