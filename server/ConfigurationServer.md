@@ -10,7 +10,7 @@ The Snipe server uses separate configuration file for each defined type of slave
 
 Note that the default values are set for development purposes. The production server will need to use at least the recommended value to handle the load but the values will change depending on the amount of available resources.
 
-Rcm Val = Recommended Value
+ \* Rcm Val = Recommended Value
 
 Configuration variable | Default value | Rcm Val | Description
 ---|---|---|---
